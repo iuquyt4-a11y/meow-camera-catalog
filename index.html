@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📸 Hàng còn · meow</title>
+<meta name="claude:search" content="Catalog máy ảnh digital, handycam cũ của shop meow: xem giá, lọc theo tầm giá và loại máy, tìm kiếm, chọn máy quan tâm rồi gửi Zalo. Có tab cho thuê máy và thu mua máy cũ. Giao diện dạng thẻ màu pastel.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffd6e7;--card:#fff5f9;--ink:#5a2d47;--mute:#9c6a85;--line:#f7b6d0;--acc:#f58fb8;--acc2:#ffe0ee;--ok:#16a34a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#5b2a44;--card:#733a58;--ink:#fff0f7;--mute:#f3c6dc;--line:#8f5073;--acc:#f9a8d4;--acc2:#8a4a6c;--ok:#86efac}}
+:root[data-theme="dark"]{--bg:#5b2a44;--card:#733a58;--ink:#fff0f7;--mute:#f3c6dc;--line:#8f5073;--acc:#f9a8d4;--acc2:#8a4a6c;--ok:#86efac}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(180deg,rgba(255,255,255,.4),transparent 360px);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{text-align:center;padding:18px 8px 6px}
+h1{margin:0;font-size:clamp(24px,5vw,36px);background:linear-gradient(90deg,#f58ab5,#e07bc0,#b595f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.tab,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
+.tab.on,.chip.on{background:var(--acc);border-color:var(--acc);color:#6b2b4f;font-weight:600}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.bar input,.bar select{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.row input{flex:1;min-width:160px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{white-space:nowrap;padding:6px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;color:#fff}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:46%;opacity:.9}
+.ph small{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;opacity:.85}
+.heart{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.9);width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer}
+.tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:99px}
+.body{padding:10px 12px 12px}
+.name{font-weight:600;font-size:15px;text-transform:capitalize}
+.meta{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.meta span{font-size:11px;background:var(--acc2);color:var(--ink);padding:2px 8px;border-radius:99px}
+.price{font-size:20px;font-weight:700;color:#e0679a}
+.card.sel{outline:2px solid var(--acc)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+.panel h3{margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.busy{color:#e11d48;font-weight:600}.free{color:var(--ok);font-weight:600}
+.btn{display:inline-block;background:var(--acc);color:#6b2b4f;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--acc2);color:var(--ink)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:none;align-items:center;gap:10px;justify-content:space-between;z-index:9}
+.dock.show{display:flex}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+footer{text-align:center;color:var(--mute);font-size:12px;margin:24px 0 90px}
+</style></head><body>
+<div class="wrap">
+<header><h1>📸 Hàng còn · meow</h1><p>Máy ảnh digital · handycam · cho thuê · thu mua · ship toàn quốc (có cọc)</p></header>
+<div class="tabs"><button class="tab on" data-t="sell">🛍️ Máy đang bán</button><button class="tab" data-t="rent">🗓️ Cho thuê</button><button class="tab" data-t="buy">♻️ Thu mua</button></div>
+
+<section id="sell">
+<div class="bar"><div class="row"><input id="q" placeholder="🔍 Tìm máy: lumix, sony w, canon..."><select id="sort"><option value="asc">Giá thấp → cao</option><option value="desc">Giá cao → thấp</option><option value="az">Tên A → Z</option></select></div>
+<div class="chips" id="pf"></div><div class="chips" id="tf" style="margin-top:6px"></div></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="rent" hidden>
+<div class="panel"><h3>Bảng giá thuê máy</h3><div class="tbl"><table>
+<tr><th>Máy</th><th>Giá thuê / ngày</th><th>Tiền cọc</th><th>Lịch</th></tr>
+<tr><td>📷 Digital camera (các loại)</td><td>80k / trong ngày</td><td>—</td><td class="free">Hỏi shop</td></tr>
+<tr><td>🎥 Sony CX270</td><td>120k – 150k</td><td>2tr</td><td class="busy">Có khách cọc 9/1</td></tr>
+<tr><td>🎥 Sony CX405 (đen)</td><td>120k – 150k</td><td>2tr</td><td class="free">Còn trống</td></tr>
+<tr><td>🎥 Sony CX520 (đen)</td><td>120k – 150k</td><td>2tr</td><td class="busy">Có khách cọc 9/1</td></tr>
+<tr><td>🎥 Sony PJ330 (có máy chiếu)</td><td>140k – 160k</td><td>3tr</td><td class="free">Còn trống</td></tr>
+<tr><td>📸 Canon M10 (trắng, thay lens)</td><td>140k – 160k</td><td>6tr</td><td class="busy">Có khách cọc 25-26-27/12</td></tr>
+</table></div></div>
+<div class="panel"><h3>Lưu ý</h3><p>• Thuê tỉnh ngoài Hà Nội: cọc 100% giá máy<br>• Ship hoả tốc quanh Hà Nội<br>• Thuê dài ngày có ưu đãi</p><a class="btn" href="https://zalo.me/0342948993" target="_blank" rel="noopener">💬 Hỏi lịch trên Zalo</a></div>
+</section>
+
+<section id="buy" hidden>
+<div class="panel"><h3>Thu mua máy cũ</h3><p>Nhận thu các loại máy compact, digital. Giao lưu, thu cũ đổi mới, lên đời các dòng máy.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="panel" style="margin:0"><b>🌐 Online</b><br>Ship máy đến shop, nhắn Zalo để trao đổi.</div><div class="panel" style="margin:0"><b>🏠 Offline</b><br>Mang máy tới shop: Mai Hiên, Đông Anh, Hà Nội.</div></div>
+<p><a class="btn" href="https://zalo.me/0342948993" target="_blank" rel="noopener">💬 Zalo 0342948993</a></p></div>
+</section>
+
+<footer>Chốt đơn qua Zalo 0342948993 · Mai Hiên, Đông Anh, Hà Nội<br>Bấm vào khung ảnh để thêm ảnh máy (lưu trên trình duyệt của bạn)</footer>
+</div>
+<div class="dock" id="dock"><div><b id="cnt"></b> máy đã chọn · <b id="sum" style="color:var(--acc)"></b></div><div><button class="btn alt" id="clr">Xoá</button> <button class="btn" id="send">Copy &amp; mở Zalo</button></div></div>
+
+<script>
+// [tên, giá (nghìn đ), hiển thị giá, ghi chú]
+const D=[
+["Máy quay NĐT dáng Pocket 3",850,"850k",""],["Máy ảnh nội địa Trung",499,"499k – 750k",""],["Handycam nội địa Trung",659,"659k",""],
+["Canon IXY i",500,"500k",""],["Sony T9",500,"500k",""],["Samsung PL20",500,"500k",""],["Fujifilm S3000",500,"500k","ảnh số 18"],["Sony P8",500,"500k","ảnh số 18"],
+["Sony T77 (bạc)",999,"999k","ảnh số 17"],["Canon IXY 50",1200,"1.200k",""],["Handycam JVC Everio GZ-MG570",1555,"1.555k",""],["Handycam Panasonic HDC-TM300",1600,"1.600k",""],
+["Lumix FS42 (bạc)",1600,"1.600k","mã 922"],["Casio S500",1600,"1.600k",""],["Lumix LS70",1670,"1.670k",""],["Lumix FX36 (đen)",1999,"1.999k",""],
+["Sony S2000",1999,"1.999k","tiếng Việt · mã 595"],["Lumix FX3 (bạc)",1999,"1.999k",""],["Canon A560",1999,"1.999k","mã 579"],["Canon A550",1999,"1.999k","mã PC1230"],["Canon A520",1999,"1.999k",""],
+["Sony W100",2200,"2.200k","mã 630"],["Sony W100",2200,"2.200k","mã 990"],["Canon A800 (đỏ)",2200,"2.200k","mã 667"],["Lumix FX66 (vàng)",2250,"2.250k",""],["Lumix FX37",2290,"2.290k","mã 8229"],
+["Fujifilm S2950",2350,"2.350k",""],["Sony W350 (đen)",2400,"2.400k","tiếng Việt · mã 390"],["Sony W310",2400,"2.400k","mã 810"],["Lumix FX35",2400,"2.400k","mã 9008"],["Lumix FH6",2650,"2.650k",""],
+["Lumix FX77 (trắng)",2650,"2.650k","mã 0844"],["Sony W810 (xám)",2680,"2.680k","mã 161"],["Canon IXUS 65",2800,"2.800k",""],["Casio ZS5",2800,"2.800k",""],["Canon A2300 (bạc)",2890,"2.890k","tiếng Việt"],
+["Casio ZS240 (bạc)",2999,"2.999k",""],["Sony HX7V",2999,"2.999k",""],["Handycam Sony HDR-PJ440",3000,"3.000k",""],["Fujifilm 3D W3",3000,"3.000k","tiếng Việt"],
+["Nikon S5200 (tím)",3200,"3.200k","tiếng Việt · mã 707"],["Casio ZS210 (hồng)",3200,"3.200k",""],["Casio ZR200 (trắng)",3350,"3.350k",""],["Samsung MV800",3800,"3.800k","màn lật"],
+["Sony NEX 5",4590,"4.590k","thay được lens"],["Sony WX350 (hồng)",4600,"4.600k","tiếng Việt"],["Canon M100",9500,"9.500k","thay được lens"]
+].map((x,i)=>{const n=x[0].toLowerCase();const type=/handycam|quay/.test(n)?"Handycam":/nex|m100/.test(n)?"Thay lens":"Compact";const brand=(n.match(/^(?:handycam )?(\w+)/)||[])[1]||"";return{id:i,name:x[0],p:x[1],ps:x[2],note:x[3],type,brand:/handycam/.test(n)&&!/sony|jvc|panasonic/.test(n)?"khác":brand}});
+const COL={sony:"#f9a8d4",canon:"#fda4af",lumix:"#e9b5f5",casio:"#fbb6ce",fujifilm:"#f8b4d9",nikon:"#d8b4fe",samsung:"#fbcfe8",jvc:"#f0abfc",panasonic:"#e9b5f5"};
+const PR=[["Tất cả",0,1e9],["< 1tr",0,1000],["1–2tr",1000,2000],["2–3tr",2000,3000],["3–5tr",3000,5000],["> 5tr",5000,1e9]];
+const TY=["Tất cả loại","Compact","Handycam","Thay lens"];
+let pf=0,tf=0,sel=new Set(),photos={};
+try{photos=JSON.parse(localStorage.getItem("meowPhotos")||"{}")}catch(e){}
+const $=s=>document.querySelector(s);
+const cam='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="18" width="52" height="34" rx="6"/><path d="M22 18l4-7h12l4 7"/><circle cx="32" cy="35" r="10"/><circle cx="32" cy="35" r="4"/></svg>';
+function chips(el,arr,cur,set){el.innerHTML="";arr.forEach((a,i)=>{const b=document.createElement("button");b.className="chip"+(i==cur?" on":"");b.textContent=Array.isArray(a)?a[0]:a;b.onclick=()=>{set(i);render()};el.append(b)})}
+function render(){
+ chips($("#pf"),PR,pf,i=>pf=i);chips($("#tf"),TY,tf,i=>tf=i);
+ const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value,[,lo,hi]=PR[pf];
+ let L=D.filter(d=>d.p>=lo&&d.p<hi&&(!tf||d.type==TY[tf])&&(!q||(d.name+" "+d.note).toLowerCase().includes(q)));
+ L.sort((a,b)=>s=="asc"?a.p-b.p:s=="desc"?b.p-a.p:a.name.localeCompare(b.name));
+ const g=$("#grid");g.innerHTML=L.length?"":'<div class="empty" style="grid-column:1/-1">Không tìm thấy máy nào 🥲</div>';
+ L.forEach(d=>{const c=document.createElement("div");c.className="card"+(sel.has(d.id)?" sel":"");
+  const col=COL[d.brand]||"#fbcfe8",img=photos[d.id];
+  c.innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${col},${col}99)">${img?`<img src="${img}" alt="">`:cam+"<small>Bấm để thêm ảnh</small>"}<span class="tag">${d.type}</span><button class="heart" aria-label="Chọn">${sel.has(d.id)?"❤️":"🤍"}</button></div><div class="body"><div class="name">${d.name}</div><div class="meta">${d.note?`<span>${d.note}</span>`:""}</div><div class="price">${d.ps}</div></div>`;
+  c.querySelector(".heart").onclick=e=>{e.stopPropagation();sel.has(d.id)?sel.delete(d.id):sel.add(d.id);render()};
+  c.querySelector(".ph").onclick=()=>pick(d.id);g.append(c)});
+ const items=D.filter(d=>sel.has(d.id));$("#dock").classList.toggle("show",items.length>0);
+ $("#cnt").textContent=items.length;$("#sum").textContent=(items.reduce((t,d)=>t+d.p,0)).toLocaleString("vi-VN")+"k";
+}
+function pick(id){const f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);photos[id]=c.toDataURL("image/jpeg",.75);try{localStorage.setItem("meowPhotos",JSON.stringify(photos))}catch(e){}render()};im.src=r.result};r.readAsDataURL(f.files[0])};f.click()}
+$("#q").oninput=render;$("#sort").onchange=render;$("#clr").onclick=()=>{sel.clear();render()};
+$("#send").onclick=()=>{const t="Chào shop, mình quan tâm các máy:\n"+D.filter(d=>sel.has(d.id)).map(d=>"• "+d.name+(d.note?" ("+d.note+")":"")+" – "+d.ps).join("\n");try{navigator.clipboard.writeText(t)}catch(e){}window.open("https://zalo.me/0342948993","_blank")};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x==b));["sell","rent","buy"].forEach(s=>$("#"+s).hidden=s!=b.dataset.t)});
+render();
+</script></body></html>
